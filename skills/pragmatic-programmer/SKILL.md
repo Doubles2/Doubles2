@@ -92,6 +92,6 @@ DRY(9) · 직교성(10) · 가역성(11) · 예광탄과 프로토타입(12, 13)
 ```
 
 ## 참고
-- `references/topics.md`: 53개 Topic 전체와 코딩할 때의 적용 요령. ✅는 사용자가 공부한 Topic(현재 1–15, 20).
+- `references/topics.md`: 53개 Topic 전체와 코딩할 때의 적용 요령. ✅는 사용자가 공부한 Topic(현재 1–15, 20–21).
   공부한 Topic의 원칙을 쓸 때는 "Topic N에서 본 ~"처럼 연결해 주면 복습이 된다.
 - 공부 자료: `/Users/soonwon/study/책/공부_실용주의 프래그래머(20주년 기념판)/내용/`, 노션 `Topic 노트` DB. 공부 반영 절차는 book-study Step 4.

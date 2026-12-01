@@ -40,7 +40,7 @@
 
 ## 4장 컴프리헨션과 제너레이터
 
-27. map·filter 대신 컴프리헨션 → `[x**2 for x in a if x % 2 == 0]`.
+27. map·filter 대신 컴프리헨션 → `[x**2 for x in a if x % 2 == 0]`, dict·set도 `{k: v for ...}`·`{x for ...}`. `map(lambda…, filter(lambda…))`를 겹치거나 `dict(map(...))`·`set(map(...))`로 감싸지 않는다. 이미 있는 인자 하나짜리 함수를 그대로 쓸 때(`map(int, xs)`)만 map도 괜찮다.
 28. 제어 하위 식 셋 이상 금지 → 루프 두 단계 + 조건 하나까지. 넘으면 일반 `for`.
 29. 컴프리헨션 안 반복은 대입식 → `{k: v for k in order if (v := get(k))}`.
 30. 리스트 반환보다 제너레이터 → 결과를 모아 `append`하는 함수는 `yield`로.
