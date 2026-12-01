@@ -8,15 +8,19 @@
 틀(로렌 탄 방식):
   description에 Use when · Triggers · Not for / 첫머리 **산출물:** 줄 / Step 0 규모 판정 /
   Step 1 원칙 새로 읽기 / ## Principles 의 [[링크]]가 principles/ 에 실제로 있음 /
-  ## 반패턴 / ## 끝맺음 / 본문이 가리키는 references/·scripts/ 경로가 실제로 있음 / 길이 상한
-실패하면 종료 코드 2(훅에서는 Claude에게 결과가 전달된다).
+  ## 반패턴 / ## 끝맺음 / 본문이 가리키는 references/·scripts/ 경로가 실제로 있음 / 길이 상한 /
+  description 1024자 이하 / 본문에 ~/code/doubles2/ 같은 개인 clone 경로가 없음(원칙·스크립트는 플러그인 안의 것을 쓴다)
+실패하면 종료 코드 2(훅에서는 Claude에게 결과가 전달된다). Python 3.8 이상에서 돈다.
 """
+from __future__ import annotations
+
 import json
 import re
 import sys
 from pathlib import Path
 
 MAX_LINES = 180
+MAX_DESC = 1024  # Agent Skills 규격의 description 상한
 # 틀을 아직 적용하지 않기로 한 스킬(다른 곳에서 쓰이지 않음).
 SKIP = {"tstory", "resume"}
 # 스킬마다 면제하는 검사.
@@ -48,6 +52,13 @@ def check_skill(skill_dir: Path, root: Path) -> list[str]:
     for key in ("Use when", "Triggers", "Not for"):
         if key not in front:
             errs.append(f"{name}: description에 '{key}' 없음")
+    desc = re.search(r"^description:\s*>?-?\s*\n?(.*)", front, re.M | re.S)
+    if desc:
+        desc_text = " ".join(line.strip() for line in desc.group(1).splitlines())
+        if len(desc_text) > MAX_DESC:
+            errs.append(f"{name}: description {len(desc_text)}자 > {MAX_DESC}자")
+    if "~/code/doubles2/" in body:
+        errs.append(f"{name}: 본문에 ~/code/doubles2/ 경로. 원칙·스크립트는 스킬 폴더 기준 경로(../../principles/, scripts/)로")
 
     if "**산출물:" not in body:
         errs.append(f"{name}: 첫머리 '**산출물:**' 줄 없음")
