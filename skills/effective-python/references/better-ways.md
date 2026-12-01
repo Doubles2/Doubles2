@@ -36,7 +36,7 @@
 23. 키워드 인자로 선택 기능 → 새 옵션은 기본값 있는 키워드 인자로 추가해 호출부 호환 유지.
 24. None과 독스트링으로 동적 기본값 → `def f(when=None):` 안에서 `if when is None: when = datetime.now()`. 가변 기본값 금지.
 25. 위치 전용·키워드 전용 → `def safe_div(n, d, /, *, ignore_zero=False)`.
-26. functools.wraps로 데코레이터 → 이름·독스트링·`help()` 보존.
+26. functools.wraps로 데코레이터 → 직접 만드는 데코레이터의 안쪽 wrapper에는 항상 `@wraps(func)`를 붙인다(인자를 받는 데코레이터도 가장 안쪽 wrapper 위). 없으면 이름이 `wrapper`가 되어 `help()`·디버거 같은 인트로스펙션 도구와 `pickle`(multiprocessing 포함)이 깨진다. 인자는 `*args, **kwargs`로 그대로 넘기고 반환값도 그대로 돌려준다.
 
 ## 4장 컴프리헨션과 제너레이터
 
