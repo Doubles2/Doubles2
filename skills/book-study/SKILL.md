@@ -60,7 +60,7 @@ bash <스킬 폴더>/scripts/prep_photos.sh "<항목 폴더>" "<세션 scratchpa
   - 행 1개 = Topic 1개. 제목 `Topic N 제목`. 속성: 번호, 장, 쪽, 읽은 날(정리한 날).
   - "N장 정리"는 상위 페이지의 하위 페이지.
 - **파이썬 코딩의 기술**: DB 없음. 상위 https://app.notion.com/p/a57c1e754f4d4a468028e0eae219b4b0 의 columns 안 `### N장) 장제목` 아래 하위 페이지. 제목 `BetterWayN. 제목`.
-  - create-pages(parent=page_id)로 만들면 상위 페이지 맨 끝에 붙는다. 칸으로 옮길 때는 상위를 fetch한 뒤 **update_content 한 번의 호출 안에서** 끝의 `<page url=...>` 태그를 지우고 해당 장 칸에 다시 넣는다. 나눠서 호출하면 "Cannot add a page by using the corresponding tag with a URL" 오류가 난다.
+  - create-pages(parent=page_id)에 `position: {type: "after_content", anchor: ...}`를 주면 바로 그 장 칸에 들어간다. anchor는 칸이 비어 있으면 `### N장) 장제목`, 페이지가 있으면 그 칸 마지막 `<page url="...">` 줄. position 없이 만들면 상위 페이지 맨 끝에 붙는다.
   - DB가 없으므로 📌 아래 회색 줄에 `N장 · 책 X–Y쪽 · 읽은 날 YYYY-MM-DD`를 넣는다.
   - "N장 정리"는 해당 장 칸의 마지막 하위 페이지.
 - 그 밖의 책이거나 위치를 모르면: 노션에서 책 제목으로 검색해 기존 페이지를 찾고, 없으면 사용자에게 위치를 묻는다(새 책일 때 한 번만).
@@ -117,6 +117,7 @@ Claude가 채운다. 책 밖의 내용(동그라미 용어 풀이, 손글씨 답
 ```
 
 ### 코드 책 추가 규칙 (파이썬 코딩의 기술)
+- 📌 회색 줄 다음에 `## 🪄 쉽게 풀어보기`(주황 중제목)를 둔다. 안에는 `<callout icon="🧩" color="gray_bg">`로 굵은 "비유: …" 한 줄과 비유 bullet 2~3개.
 - 예제 파일: `코드/gilbut/ChapterN/Better wayN.py` (파일명에 공백, 일부는 확장자 없음).
 - 가능하면 로컬에서 실행한다. 책 출력과 다르면(버전 차이 등) 그 차이를 🔗에 적는다. 이 Mac: `python3` = pyenv 3.13.3, `/usr/bin/python3` = 3.9.6.
 - 2판은 파이썬 3.8 기준이다. 이후 버전에서 바뀐 점은 🔗에만 쓴다.
