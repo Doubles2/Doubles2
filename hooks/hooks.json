@@ -1,6 +1,18 @@
 {
-  "description": "doubles2 스킬·원칙 파일을 고치면 공통 틀(scripts/lint_skills.py)을 검사한다. python3가 없으면 조용히 건너뛴다",
+  "description": "doubles2 플러그인 훅: 세션 시작 때 원칙 목차를 넣고, 스킬·원칙 파일을 고치면 공통 틀(scripts/lint_skills.py)을 검사한다. python3가 없으면 검사는 조용히 건너뛴다",
   "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/inject-principles.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
     "PostToolUse": [
       {
         "matcher": "Edit|Write|MultiEdit",
