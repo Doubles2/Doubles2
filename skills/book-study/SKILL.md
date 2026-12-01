@@ -26,13 +26,13 @@ description: >-
 - 이미 노션에 같은 항목 페이지가 있으면 새로 만들지 말고 무엇이 달라졌는지 묻는다.
 
 ## Step 1 — 원칙 새로 읽기
-`~/code/doubles2/principles/principles.md`를 읽고, 아래 Principles에 링크된 원칙 파일을 읽는다.
+이 스킬 폴더(스킬을 불러올 때 주어지는 Base directory) 기준 `../../principles/principles.md`를 읽고, 아래 Principles에 링크된 원칙 파일을 같은 폴더에서 읽는다.
 **외워 둔 내용을 쓰지 말고 매번 새로 읽는다.**
 
 ## Step 2 — 사진 읽기
 ```bash
-python3 -I ~/code/doubles2/skills/book-study/scripts/find_item.py <책 이름 일부> <번호|폴더 앞부분>
-bash ~/code/doubles2/skills/book-study/scripts/prep_photos.sh "<항목 폴더>" "<세션 scratchpad>/<이름>"
+python3 -I <스킬 폴더>/scripts/find_item.py <책 이름 일부> <번호|폴더 앞부분>
+bash <스킬 폴더>/scripts/prep_photos.sh "<항목 폴더>" "<세션 scratchpad>/<이름>"
 ```
 - `find_item.py`는 `실용 7`(Topic07), `파이썬 21`(BetterWay21), `결정 3`(3장), `카네기 3부_1장`처럼 찾는다. macOS 한글 정규화(NFD)를 처리한다.
 - `prep_photos.sh`가 파일명 순서(= 읽은 순서)대로 `01.jpg, 02.jpg …`를 만든다. 그 사본을 Read한다. 원본은 4~5MB라 직접 읽지 않는다.

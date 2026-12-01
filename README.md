@@ -57,8 +57,10 @@ Claude Code에서:
 /plugin install doubles2-skills@doubles2
 ```
 
-push한 뒤 다른 컴퓨터에서 새 버전을 받으려면 `/plugin marketplace update doubles2`를 실행합니다.
-스킬이 참조하는 원칙·스크립트 경로 때문에 저장소는 `~/code/doubles2`에 clone해 두는 것을 기준으로 합니다(없어도 스킬은 동작하고, 원칙 읽기만 건너뜁니다).
+설치하면 됩니다. 원칙(`principles/`)·검사 스크립트(`scripts/`)·훅(`hooks/`)이 플러그인에 함께 들어 있습니다.
+push한 뒤 다른 컴퓨터에서 새 버전을 받으려면 `claude plugin marketplace update doubles2` → `claude plugin update doubles2-skills@doubles2`를 실행하고 Claude Code를 다시 켭니다.
+
+저장소 clone은 스킬을 고칠 컴퓨터에서만 필요합니다(`tstory`·`resume`은 clone 경로를 씁니다).
 
 ```bash
 git clone https://github.com/Doubles2/Doubles2.git ~/code/doubles2

@@ -23,7 +23,7 @@ description: >-
 - **긴 글**(문서·가이드·리포트·원고): 아래 전체 순서를 탄다. 특정 책 말투를 요청받았으면 그 책 노트도 읽는다.
 
 ## Step 1 — 원칙 새로 읽기
-`~/code/doubles2/principles/principles.md`를 읽고, 아래 Principles에 링크된 원칙 파일을 읽는다.
+이 스킬 폴더(스킬을 불러올 때 주어지는 Base directory) 기준 `../../principles/principles.md`를 읽고, 아래 Principles에 링크된 원칙 파일을 같은 폴더에서 읽는다. 원칙은 플러그인에 함께 들어 있어 저장소를 따로 받지 않아도 된다.
 **외워 둔 내용을 쓰지 말고 매번 새로 읽는다.**
 
 ## Step 2 — 쓰는 순서

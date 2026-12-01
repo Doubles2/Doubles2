@@ -20,13 +20,13 @@ effective-python은 "이 줄을 파이썬답게"를, pragmatic-programmer는 "�
 - **파일 여러 개·새 모듈·클래스 설계·동시성·테스트**: `references/better-ways.md`에서 해당 장을 읽고 전체 순서를 탄다. 구조 판단이 섞이면 pragmatic-programmer도 함께.
 
 ## Step 1 — 원칙 새로 읽기
-`~/code/doubles2/principles/principles.md`를 읽고, 아래 Principles에 링크된 원칙 파일을 읽는다.
+이 스킬 폴더(스킬을 불러올 때 주어지는 Base directory) 기준 `../../principles/principles.md`를 읽고, 아래 Principles에 링크된 원칙 파일을 같은 폴더에서 읽는다. 원칙은 플러그인에 함께 들어 있어 저장소를 따로 받지 않아도 된다.
 **외워 둔 내용을 쓰지 말고 매번 새로 읽는다.**
 - Step 0에서 작은 수정으로 판정했으면 이 단계를 건너뛰고 점검·확인만 한다.
-- 원칙 파일이 없는 컴퓨터(저장소를 받지 않은 곳)면 건너뛰고, 이 파일의 Principles 줄을 기준으로 진행한다.
+- 원칙 파일을 못 찾으면(이 SKILL.md만 따로 복사해 쓴 경우) 이 파일의 Principles 줄을 기준으로 진행한다.
 
 ## Step 2 — 환경과 프로젝트 규칙
-- 대상 파이썬 버전을 먼저 본다(`python3 --version`, `pyproject.toml`, `.python-version`). 이 Mac은 `python3` = 3.13(pyenv), `/usr/bin/python3` = 3.9. 책은 3.8 기준이다. 버전 때문에 쓸 수 없는 문법은 쓰지 않는다.
+- 대상 파이썬 버전을 먼저 본다(`python3 --version`, `pyproject.toml`, `.python-version`, 가상환경). 책은 3.8 기준이다. 버전 때문에 쓸 수 없는 문법은 쓰지 않는다.
 - 이미 있는 코드의 스타일·린터 설정(ruff, black, flake8)이 책과 다르면 프로젝트를 따른다. 책 규칙은 프로젝트가 정하지 않은 부분을 채운다.
 
 ## Step 3 — 쓰기
@@ -45,9 +45,10 @@ effective-python은 "이 줄을 파이썬답게"를, pragmatic-programmer는 "�
 ## Step 4 — 확인
 1. 기계로 잡히는 규칙은 지시문 대신 스크립트로 확인한다:
    ```bash
-   bash ~/code/doubles2/skills/effective-python/scripts/check.sh <파일·폴더>
+   bash <스킬 폴더>/scripts/check.sh <파일·폴더>
    ```
    `is None`(BW2), f-문자열(BW4), enumerate(BW7), 루프 뒤 else(BW9), 가변 기본 인자(BW24), 컴프리헨션(BW27)을 ruff로 본다. 고치지는 않는다.
+   ruff·uv가 둘 다 없으면 check.sh가 종료 코드 3으로 알린다. 그때는 설치하라고 권하고, 끝맺음에 "못 돌림"으로 적는다. 통과했다고 쓰지 않는다.
 2. **실행해서 출력을 확인한다.** 실행할 수 없으면 실행하지 못했다고 말한다. 출력을 지어내지 않는다.
 3. 공개 함수·클래스에 독스트링·타입 힌트가 있는지 본다(BW84, 90).
 
@@ -68,7 +69,7 @@ effective-python은 "이 줄을 파이썬답게"를, pragmatic-programmer는 "�
 ```
 <무엇을 만들었/고쳤는지 한 줄>
 - 적용: <규칙 한 줄 (BW N)> × 2~4개
-- 확인: check.sh <통과 / N건>, 실행 <출력 요약 / 실행 못 함: 이유>
+- 확인: check.sh <통과 / N건 / 못 돌림: 이유>, 실행 <출력 요약 / 실행 못 함: 이유>
 - 버전 메모: <3.8 이후 문법을 썼다면 무엇(예: zip(strict=True) 3.10+)>
 - 커밋: <필요하면 git-confirm으로 넘김 / 커밋 없음>
 ```

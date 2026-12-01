@@ -59,8 +59,10 @@ In Claude Code:
 /plugin install doubles2-skills@doubles2
 ```
 
-After a push, run `/plugin marketplace update doubles2` on other machines to get the new version.
-Skills reference assets by path, so clone the repository to `~/code/doubles2`.
+That is all you need: principles (`principles/`), check scripts (`scripts/`), and hooks (`hooks/`) ship inside the plugin.
+After a push, run `claude plugin marketplace update doubles2` and `claude plugin update doubles2-skills@doubles2` on other machines, then restart Claude Code.
+
+Clone the repository only on machines where you edit the skills (`tstory` and `resume` use the clone path).
 
 ```bash
 git clone https://github.com/Doubles2/Doubles2.git ~/code/doubles2
