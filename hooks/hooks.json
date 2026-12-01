@@ -1,0 +1,17 @@
+{
+  "description": "doubles2 스킬 파일을 고치면 공통 틀(scripts/lint_skills.py)을 자동 검사한다",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/scripts/lint_skills.py\" --hook",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}
