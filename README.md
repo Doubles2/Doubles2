@@ -53,11 +53,12 @@ AI의 새로운 아이디어를 꾸준히 배우고 탐구합니다 🌱
 Claude Code에서:
 
 ```
-/plugin install doubles2-skills --marketplace Doubles2/Doubles2
+/plugin marketplace add Doubles2/Doubles2
+/plugin install doubles2-skills@doubles2
 ```
 
-플러그인은 push할 때마다 자동으로 갱신됩니다.
-스킬이 참조하는 자산 경로 때문에 저장소는 `~/code/doubles2`에 clone해 두는 것을 기준으로 합니다.
+push한 뒤 다른 컴퓨터에서 새 버전을 받으려면 `/plugin marketplace update doubles2`를 실행합니다.
+스킬이 참조하는 원칙·스크립트 경로 때문에 저장소는 `~/code/doubles2`에 clone해 두는 것을 기준으로 합니다(없어도 스킬은 동작하고, 원칙 읽기만 건너뜁니다).
 
 ```bash
 git clone https://github.com/Doubles2/Doubles2.git ~/code/doubles2

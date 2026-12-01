@@ -55,10 +55,11 @@ The skills are written in Korean.
 In Claude Code:
 
 ```
-/plugin install doubles2-skills --marketplace Doubles2/Doubles2
+/plugin marketplace add Doubles2/Doubles2
+/plugin install doubles2-skills@doubles2
 ```
 
-The plugin updates itself on every push.
+After a push, run `/plugin marketplace update doubles2` on other machines to get the new version.
 Skills reference assets by path, so clone the repository to `~/code/doubles2`.
 
 ```bash

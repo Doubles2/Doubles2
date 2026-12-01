@@ -15,6 +15,8 @@
 |---|---|
 | `skills/<이름>/SKILL.md` | 내 스킬. 한 폴더에 스킬 하나. 하위 분류 폴더를 만들지 않는다 |
 | `principles/` | 스킬이 공통으로 따르는 원칙. 목차는 `principles/principles.md` |
+| `scripts/` | 저장소 공용 도구. `lint_skills.py`(스킬 틀 검사), `audit.py`(기억·스킬 가지치기 후보) |
+| `hooks/hooks.json` | 플러그인 훅. 스킬·원칙 파일을 고치면 `lint_skills.py`가 자동으로 돈다 |
 | `projects/<YYYY-MM>-<이름>/` | 코드·모델 작업 하나. 규칙은 `projects/README.md` |
 | `wiki/` | 노하우 위키. 규칙은 `wiki/CLAUDE.md`, 목차는 `wiki/index.md` |
 | `repos.md` | 이 repo 밖에 있는 공개 repo 포인터 |
@@ -32,6 +34,16 @@
 - **스킬을 고치면 커밋 후 push해야** 다른 컴퓨터의 플러그인에 반영된다.
 - **커밋과 push는 따로 하고, 각각 실행 전에 사용자에게 다시 확인한다**(`skills/git-confirm`). repo 생성·삭제·이름 변경도 먼저 확인한다.
 - 외부 스킬은 파일을 복사해 오지 않는다. `.claude/settings.json`에 마켓플레이스만 등록한다.
+
+## 스킬 세 층 (로렌 탄 방식)
+
+| 층 | 스킬 | 도는 방식 |
+|---|---|---|
+| 1층 기억·배움 | `book-study` + `principles/` | 공부·작업에서 배운 것을 book-study Step 4의 라우팅으로 2층 스킬·메모리·wiki에 보낸다. 훅이 틀을 검사한다 |
+| 2층 작업 | `pragmatic-programmer` · `effective-python` · `book-voice` | description 트리거로 자동 호출. 파이썬이면 앞의 둘을 함께 쓴다 |
+| 3층 관문 | 각 스킬의 끝맺음 검사 → `git-confirm` | 작성 → 검사(check.sh·점검표) → 커밋이 필요하면 git-confirm에서 멈춘다 |
+
+`tstory`·`resume`은 이 틀 밖이다(`scripts/lint_skills.py`의 SKIP). 한 달에 한 번쯤 `python3 -I scripts/audit.py`로 가지치기 후보를 본다.
 
 ## 다른 repo
 
