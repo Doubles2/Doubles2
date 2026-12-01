@@ -40,8 +40,8 @@
 
 | 층 | 스킬 | 도는 방식 |
 |---|---|---|
-| 1층 기억·배움 | `book-study` + `principles/` | 공부·작업에서 배운 것을 book-study Step 4의 라우팅으로 2층 스킬·메모리·wiki에 보낸다. 훅이 틀을 검사한다 |
-| 2층 작업 | `pragmatic-programmer` · `effective-python` · `book-voice` | description 트리거로 자동 호출. 파이썬이면 앞의 둘을 함께 쓴다 |
+| 1층 기억·배움 | `book-study` + `principles/` | SessionStart 훅이 원칙 목차를 넣는다. 배운 것은 book-study Step 4 라우팅(reflect)으로, 가지치기는 `scripts/audit.py`(meditate)로. 훅이 틀을 검사한다 |
+| 2층 작업 | `pragmatic-programmer` · `effective-python` · `book-voice` | description 트리거로 자동 호출. 파이썬이면 앞의 둘을 함께 쓴다. 버그는 pragmatic-programmer의 디버깅 순서 |
 | 3층 관문 | 각 스킬의 끝맺음 검사 → `git-confirm` | 작성 → 검사(check.sh·점검표) → 커밋이 필요하면 git-confirm에서 멈춘다 |
 
 `tstory`·`resume`은 이 틀 밖이다(`scripts/lint_skills.py`의 SKIP). 한 달에 한 번쯤 `python3 -I scripts/audit.py`로 가지치기 후보를 본다.
