@@ -7,8 +7,16 @@ set -euo pipefail
 SIZE="${PHOTO_SIZE:-1600}"
 [ $# -ge 1 ] || { echo "사용: $0 <항목 폴더> [출력 폴더]" >&2; exit 2; }
 item="${1%/}"
+[ -d "$item" ] || { echo "항목 폴더 없음: $item" >&2; exit 1; }
+photos() { find "$1" -maxdepth 1 -type f \( -iname '*.jp*g' -o -iname '*.png' -o -iname '*.heic' \) | sort; }
 src="$item/원본"
-[ -d "$src" ] || { echo "원본 폴더 없음: $src" >&2; exit 1; }
+# 미리 만들어 둔 원본/이 비어 있고 사진은 항목 폴더에 바로 넣은 경우도 읽는다(원본은 옮기지 않는다).
+if [ ! -d "$src" ] || [ -z "$(photos "$src")" ]; then
+  if [ -n "$(photos "$item")" ]; then
+    echo "참고: 원본/에 사진이 없어 항목 폴더의 사진을 읽음: $item" >&2
+    src="$item"
+  fi
+fi
 out="${2:-${TMPDIR:-/tmp}/book-study/$(basename "$item")}"
 mkdir -p "$out"
 
@@ -18,5 +26,5 @@ while IFS= read -r f; do
   dst="$out/$(printf '%02d' "$i").jpg"
   sips -Z "$SIZE" -s format jpeg "$f" --out "$dst" >/dev/null
   echo "$dst"
-done < <(find "$src" -maxdepth 1 -type f \( -iname '*.jp*g' -o -iname '*.png' -o -iname '*.heic' \) | sort)
+done < <(photos "$src")
 [ "$i" -gt 0 ] || { echo "사진 없음: $src" >&2; exit 1; }
