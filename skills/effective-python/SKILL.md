@@ -2,8 +2,8 @@
 name: effective-python
 description: >-
   파이썬 코드를 『파이썬 코딩의 기술』(브렛 슬라킨, 개정2판, 90가지 Better Way) 규칙대로 쓰고 검토한다.
-  Use when 파이썬 코드(.py, 노트북 셀, 스크립트, 데이터 처리 코드)를 새로 쓰거나 고치거나 리뷰할 때.
-  Triggers: "파이썬답게", "Pythonic", "파이썬 코딩의 기술대로", "BetterWay N대로", "이 코드 리뷰해 줘"(파이썬).
+  Use when 파이썬 코드(.py, 노트북 셀, 스크립트, 데이터 처리 코드)를 새로 쓰거나 고치거나 리뷰하거나, 파이썬 에러·버그를 잡을 때.
+  Triggers: "파이썬답게", "Pythonic", "파이썬 코딩의 기술대로", "BetterWay N대로", "이 코드 리뷰해 줘"(파이썬), "Traceback", "파이썬 에러 나".
   Not for: 모듈 나누기·의존 선택 같은 구조·설계 판단 → pragmatic-programmer(파이썬 코드를 쓰면서 구조도 정하면 둘 다 쓴다),
   파이썬 책 사진 정리·노션 복습 → book-study, 코드가 없는 파이썬 개념 질문에는 쓰지 않는다.
 ---
@@ -18,11 +18,12 @@ effective-python은 "이 줄을 파이썬답게"를, pragmatic-programmer는 "�
 ## Step 0 — 규모 판정
 - **몇 줄·함수 하나**: Step 3의 자주 틀리는 것과 `scripts/check.sh`만 거친다.
 - **파일 여러 개·새 모듈·클래스 설계·동시성·테스트**: `references/better-ways.md`에서 해당 장을 읽고 전체 순서를 탄다. 구조 판단이 섞이면 pragmatic-programmer도 함께.
+- **버그·에러**: pragmatic-programmer의 "디버깅 순서"를 그대로 따른다(Step 1을 건너뛰지 않는다). 여기서는 파이썬 요령만 더한다: 트레이스백은 맨 아래 줄부터, 재현은 실패하는 pytest 하나로, 고친 뒤 원인이 된 규칙이 있으면 BetterWay 번호로 짚는다.
 
 ## Step 1 — 원칙 새로 읽기
 이 스킬 폴더(스킬을 불러올 때 주어지는 Base directory) 기준 `../../principles/principles.md`를 읽고, 아래 Principles에 링크된 원칙 파일을 같은 폴더에서 읽는다. 원칙은 플러그인에 함께 들어 있어 저장소를 따로 받지 않아도 된다.
 **외워 둔 내용을 쓰지 말고 매번 새로 읽는다.**
-- Step 0에서 작은 수정으로 판정했으면 이 단계를 건너뛰고 점검·확인만 한다.
+- Step 0에서 작은 수정으로 판정했으면 이 단계를 건너뛰고 점검·확인만 한다(버그는 건너뛰지 않는다).
 - 원칙 파일을 못 찾으면(이 SKILL.md만 따로 복사해 쓴 경우) 이 파일의 Principles 줄을 기준으로 진행한다.
 
 ## Step 2 — 환경과 프로젝트 규칙
