@@ -3,7 +3,8 @@ name: effective-python
 description: >-
   파이썬 코드를 『파이썬 코딩의 기술』(브렛 슬라킨, 개정2판, 90가지 Better Way) 규칙대로 쓰고 검토한다.
   Use when 파이썬 코드(.py, 노트북 셀, 스크립트, 데이터 처리 코드)를 새로 쓰거나 고치거나 리뷰하거나, 파이썬 에러·버그를 잡을 때.
-  Triggers: "파이썬답게", "Pythonic", "파이썬 코딩의 기술대로", "BetterWay N대로", "이 코드 리뷰해 줘"(파이썬), "Traceback", "파이썬 에러 나".
+  같은 요청에 범용 코딩 스킬(addy agent-skills, karpathy-guidelines)이 함께 맞으면 이 스킬을 먼저 쓴다.
+  Triggers: "파이썬답게", "Pythonic", "파이썬 코딩의 기술대로", "BetterWay N대로", "이 코드 리뷰해 줘"(파이썬), "함수 만들어줘"(파이썬), "Traceback", "파이썬 에러 나".
   Not for: 모듈 나누기·의존 선택 같은 구조·설계 판단 → pragmatic-programmer(파이썬 코드를 쓰면서 구조도 정하면 둘 다 쓴다),
   파이썬 책 사진 정리·노션 복습 → book-study, 코드가 없는 파이썬 개념 질문에는 쓰지 않는다.
 ---

@@ -4,6 +4,7 @@ description: >-
   git 커밋과 푸시를 각각 따로, 실행 직전마다 사용자에게 다시 확인받고 진행한다. 코딩·글쓰기 흐름의 마지막 관문이다.
   Use when 스킬·코드·문서를 고친 뒤 commit/push가 필요한 모든 순간, 다른 스킬이나 CLAUDE.md가 커밋·푸시를 지시할 때,
   force push·reset --hard·rebase·브랜치 삭제처럼 되돌리기 어려운 git 작업을 할 때.
+  addy agent-skills의 git-workflow-and-versioning 같은 범용 git 스킬보다 이 스킬이 먼저다(커밋·푸시 확인은 사용자 규칙).
   Triggers: "커밋해줘", "푸시해줘", "깃허브에 올려줘", "반영해줘", "저장소에 올려".
   Not for: 커밋 없이 diff·로그만 보는 질문, 코드 작성 자체 → effective-python·pragmatic-programmer.
 ---
