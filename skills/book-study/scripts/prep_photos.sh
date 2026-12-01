@@ -20,11 +20,30 @@ fi
 out="${2:-${TMPDIR:-/tmp}/book-study/$(basename "$item")}"
 mkdir -p "$out"
 
+# 사진의 회전 정보(EXIF orientation)를 반영해 줄인다. sips -Z는 이 정보를 무시해서
+# 기기를 거꾸로 들고 찍은 사진이 뒤집힌 채 나온다(2026-12-02 결정적 순간의 대화 12~13장).
+# Pillow가 없거나 HEIC면 sips로 줄이고, 회전을 반영하지 못했다고 알린다.
+shrink() {
+  local heic=0
+  case "$1" in *.[hH][eE][iI][cC]) heic=1 ;; esac
+  if [ "$heic" -eq 0 ] && python3 -I -c 'import PIL' 2>/dev/null; then
+    python3 -I -c 'import sys
+from PIL import Image, ImageOps
+src, dst, size = sys.argv[1], sys.argv[2], int(sys.argv[3])
+im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+im.thumbnail((size, size))
+im.save(dst, "JPEG", quality=85)' "$1" "$2" "$SIZE"
+  else
+    sips -Z "$SIZE" -s format jpeg "$1" --out "$2" >/dev/null
+    echo "참고: Pillow가 없거나 HEIC라 sips로 줄임(사진 회전 정보는 반영 안 됨): $1" >&2
+  fi
+}
+
 i=0
 while IFS= read -r f; do
   i=$((i+1))
   dst="$out/$(printf '%02d' "$i").jpg"
-  sips -Z "$SIZE" -s format jpeg "$f" --out "$dst" >/dev/null
+  shrink "$f" "$dst"
   echo "$dst"
 done < <(photos "$src")
 [ "$i" -gt 0 ] || { echo "사진 없음: $src" >&2; exit 1; }
