@@ -55,6 +55,7 @@ effective-python은 "이 줄을 파이썬답게"를, pragmatic-programmer는 "�
 - [[encode-lessons-in-structure]] — 기계가 잡는 규칙은 `scripts/check.sh`로. 지시문에는 사람 판단이 필요한 것만.
 - [[prove-it-works]] — 코드를 실행해서 출력을 본다. 3.8 이후 버전 차이는 실제 버전으로 확인한다.
 - [[subtract-before-you-add]] — 규칙 설명은 `references/better-ways.md` 한 곳. 여기에 다시 적지 않는다.
+- [[fix-root-causes]] — 버그를 고칠 때는 실패를 재현하는 코드(테스트)부터. 트레이스백은 맨 아래 줄부터 읽는다.
 - [[guard-the-context-window]] — 필요한 장만 읽는다(1–3장은 늘, 나머지는 해당 코드일 때).
 
 ## 반패턴 (하지 말 것)
@@ -69,6 +70,7 @@ effective-python은 "이 줄을 파이썬답게"를, pragmatic-programmer는 "�
 - 적용: <규칙 한 줄 (BW N)> × 2~4개
 - 확인: check.sh <통과 / N건>, 실행 <출력 요약 / 실행 못 함: 이유>
 - 버전 메모: <3.8 이후 문법을 썼다면 무엇(예: zip(strict=True) 3.10+)>
+- 커밋: <필요하면 git-confirm으로 넘김 / 커밋 없음>
 ```
 
 ## 참고
