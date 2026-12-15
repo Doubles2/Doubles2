@@ -6,9 +6,10 @@
                 --start 2026-12-16 --end 2026-12-31 --project <프로젝트 URL> [--priority 보통] [--skip sat,sun]
       → 분량을 날짜에 고르게 나눠 notion-create-pages의 pages 배열(JSON)을 낸다.
         단위 수 = 날짜 수면 하루 하나({n}/{a}). 템플릿에 {a}·{b}·{n}을 쓸 수 있다.
-  plan.py day  --date 2026-12-16 < rows.json
+  plan.py day  --date 2026-12-16 [--habit-goal 영어·중국어 ...] < rows.json
       → 그날 할 일과 밀린 일(날짜 < D, 완료 아님)을 목표 → 프로젝트로 묶은 Markdown과 오늘 쉬는 목표.
         대상 날짜 이후 행이 입력에 있으면 쉬는 목표의 다음 날짜도 붙인다.
+        --habit-goal(이름의 일부)에 걸리는 목표는 할 일 카드가 없어도 쉬지 않는다: 「매일 습관」으로 따로 낸다.
   plan.py pace --today 2026-12-20 < rows.json
       → 프로젝트마다 완료 수 / 오늘까지 했어야 할 수 / 전체 수, 뒤처진 순서로 Markdown 표.
 
@@ -119,7 +120,13 @@ def cmd_day(a, data) -> int:
             print(f"- **{nm.get(proj, proj)}**")
             for _, it in sorted(items, key=lambda t: not t[0]):  # 밀린 일 먼저
                 print(f"  - {it}")
-    rest = [g for g in rows(data, "goals") if page_id(g.get("url", "")) not in grouped]
+    idle = [g for g in rows(data, "goals") if page_id(g.get("url", "")) not in grouped]
+    habit = [g for g in idle if any(k in g.get("이름", "") for k in a.habit_goal)]
+    rest = [g for g in idle if g not in habit]
+    if habit:
+        print("\n### 매일 습관 (할 일 카드 없음)")
+        for g in habit:
+            print(f"- {g.get('이름', '')}")
     if rest:
         print("\n### 오늘 쉬는 목표")
         for g in rest:
@@ -165,6 +172,7 @@ def main() -> int:
     s.add_argument("--skip", default="", help="건너뛸 요일, 예: sat,sun")
     d = sub.add_parser("day")
     d.add_argument("--date", required=True)
+    d.add_argument("--habit-goal", action="append", default=[], help="매일 습관으로 하는 목표 이름의 일부(여러 번)")
     c = sub.add_parser("pace")
     c.add_argument("--today", default=dt.date.today().isoformat())
     a = p.parse_args()
