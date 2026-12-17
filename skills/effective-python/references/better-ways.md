@@ -45,8 +45,8 @@
 29. 컴프리헨션 안 반복은 대입식 → 값과 조건에 같은 호출이 두 번 나오면 조건에서 한 번만: `{k: v for k in order if (v := get(k))}`. 대입식은 조건에만 쓴다(값 식에서 대입하고 조건에서 읽으면 `NameError`). 응용: 조건 쪽 `:=` 변수도 컴프리헨션 밖에 남고 걸러진 원소의 값일 수 있으니, 뒤에서 그 이름을 읽지 않는다.
 30. 리스트 반환보다 제너레이터 → 결과를 모아 `append`하는 함수는 `yield`로. 큰 파일은 `for line in f`로 한 줄씩 넘긴다(`readlines()` 금지). 리스트가 필요하면 부르는 쪽에서 `list(...)`. 제너레이터는 한 번만 돌 수 있으니 두 번 돌 곳에는 넘기지 않는다(BW31). 응용: 큰 CSV는 `pd.read_csv(chunksize=...)`.
 31. 인자 이터레이션은 방어적으로 → 입력을 두 번 이상 도는 함수(합계 후 비율 등)에 이터레이터가 오면 오류 없이 빈 결과가 나온다. 작은 입력은 `list(...)`로 복사, 큰 파일은 `__iter__`를 제너레이터로 만든 컨테이너(경로를 받아 돌 때마다 연다)를 받는다. 남이 부를 함수에는 `if isinstance(x, collections.abc.Iterator): raise TypeError`. 응용: 열린 파일·`csv.reader`·`map`·`zip`, 판다스 `itertuples()`·`iterrows()`·`read_csv(chunksize=...)`도 한 번만 도는 이터레이터다(Series·DataFrame은 컨테이너라 괜찮다).
-32. 긴 리스트 컴프리헨션보다 제너레이터 식 → 큰 입력은 `(len(x) for x in f)`.
-33. yield from으로 합성 → 하위 제너레이터 연결.
+32. 긴 리스트 컴프리헨션보다 제너레이터 식 → 큰 입력(파일·스트림)을 한 줄씩 바꿀 때는 `[...]` 대신 `(...)`: `(len(x) for x in f)`. 단계별 처리는 제너레이터 식을 이어 붙인다(`roots = ((x, x**0.5) for x in it)`). 결과는 한 번만 돌 수 있으니 두 번 쓰거나 `len()`·인덱스가 필요하면 리스트로 만든다(BW31). 응용: 함수 인자가 그것 하나면 `sum(len(x) for x in f)`처럼 괄호 한 겹을 생략한다.
+33. yield from으로 합성 → 다른 제너레이터 값을 그대로 다시 내보내는 `for x in gen: yield x`는 `yield from gen` 한 줄로(결과 같고, 짧고, 조금 빠름). 여러 파일·하위 폴더처럼 덩어리 여럿을 한 흐름으로 이을 때는 리스트로 합치지 말고 `yield from`으로 잇는다(응용). 이미 만든 제너레이터를 나란히 잇기만 하면 `itertools.chain`도 된다(BW36). 하위 제너레이터의 `return` 값이 필요하면 `result = yield from gen`(응용).
 34. send로 주입하지 말라 → 입력은 이터레이터 인자로 넘긴다.
 35. throw로 상태 변경 말라 → `__iter__`를 가진 클래스로 상태 관리.
 36. itertools → `chain`, `islice`, `takewhile`, `groupby`, `product`, `accumulate` 먼저 찾기.
