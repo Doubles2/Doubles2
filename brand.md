@@ -85,7 +85,7 @@ By day I tap away at the keyboard, by night I pick up a pen, dreaming of the day
 - **접근**: 반복 절차를 Agent Skills로 만들고 원칙(`principles/`)·검사 스크립트·훅을 묶어 Claude Code 플러그인으로 배포했다.
 - **결과**: 스킬 10종 공개, `/plugin install doubles2-skills@doubles2` 한 줄로 설치된다.
 - **배운 점**: 같은 지시를 두 번 하게 되면 문장이 아니라 구조(스크립트·템플릿·검사)로 바꿔야 한다.
-- 링크: https://github.com/Doubles2/Doubles2 · Tistory `Agent Skills 완전정복`
+- 링크: https://github.com/Doubles2/doubles2-skills · Tistory `Agent Skills 완전정복`
 
 
 ## 5. 회사 프로젝트 공개 표기
