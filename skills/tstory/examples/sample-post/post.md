@@ -211,5 +211,8 @@ MLflow 완전정복 2-1편. 지난 편에서 라이프사이클 10단계를 **�
 (본문2 · 회색)
 📎 출처: 이 글은 인프런 [「실리콘밸리 엔지니어와 함께하는 MLflow」](https://www.inflearn.com/course/실리콘밸리-엔지니어와-함께하는-mlflow) 강의의 영문 자료를 수강 후, 개인 학습 목적으로 이해한 방향에 따라 한국어로 재구성한 것입니다. 잘못 이해한 부분이 있다면 댓글로 알려주세요. 🙏
 
+(본문2 · 회색)
+🔗 이 글에서 다룬 코드와 자동화 스킬은 [GitHub(Doubles2)](https://github.com/Doubles2)에 있습니다. 전체 프로젝트와 경력은 [Notion 포트폴리오](https://fascinated-lancer-c80.notion.site/ce8b308a2b554bfcac9227cadef81d28)에, 새 글 소식과 커리어 이야기는 [LinkedIn](https://www.linkedin.com/in/doubles2)에 올립니다.
+
 (태그 칸 입력용)
 #MLflow #MLOps #머신러닝 #ML라이프사이클 #모델학습 #모델평가 #모델배포 #EDA #재현성 #ML엔지니어

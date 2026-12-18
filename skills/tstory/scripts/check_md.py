@@ -3,7 +3,7 @@
 
 The manuscript is typed into the Tistory editor by hand, so mistakes are only
 caught when the author is already halfway through typing. Check them up front:
-bad block tags, missing attribution, image references that point at files that
+bad block tags, missing attribution or bridge links, image references that point at files that
 don't exist (or figures sitting in the folder that nobody references).
 
 Usage:
@@ -38,6 +38,21 @@ TAGS = {
 UNUSED_PRESETS = {"본문1", "본문3"}
 
 TAG_RE = re.compile(r"^\(([^)·]+?)(?:\s*·\s*[^)]*)?\)\s*$")
+# 하단 브릿지 링크는 저장소 루트 brand.md 6번이 원본이다. 저장소 밖에서 돌 때만 기본값.
+BRAND_MD = Path(__file__).resolve().parents[3] / "brand.md"
+DEFAULT_BRIDGE = ["github.com/Doubles2", "notion.site", "linkedin.com"]
+
+
+def bridge_links() -> list[str]:
+    if BRAND_MD.is_file():
+        text = BRAND_MD.read_text(encoding="utf-8")
+        sec = re.search(r"^## 6\..*?(?=^## |\Z)", text, re.M | re.S)
+        links = re.findall(r"\]\((https?://[^)\s]+)\)", sec.group(0)) if sec else []
+        if links:
+            return links
+    return DEFAULT_BRIDGE
+
+
 IMG_RE = re.compile(r"^\((?P<file>[^)\s]+\.png)\s+삽입\)(?:\s*—\s*(?P<cap>.*))?$")
 
 
@@ -114,6 +129,22 @@ def check(path: Path) -> tuple[list[str], list[str]]:
     hr = tag_counts.get("구분선", 0)
     if h2 and hr < h2:
         warns.append(f"구분선 {hr}개 / 제목1 {h2}개 — 제목1 앞마다 구분선을 넣습니다")
+
+    # 하단 브릿지: 하단 출처 다음, 해시태그 위. 링크는 brand.md와 같아야 한다
+    bridges = [(no, l) for no, l in enumerate(lines, 1) if l.strip().startswith("🔗")]
+    if not bridges:
+        errors.append(
+            "하단 브릿지(🔗 …) 문구가 없습니다 — brand.md 6번을 하단 출처 다음, 해시태그 위에 복사하세요"
+        )
+    else:
+        no, line = bridges[-1]
+        missing = [u for u in bridge_links() if u not in line]
+        if missing:
+            errors.append(f"line {no}: 브릿지 문구에 링크가 빠졌거나 brand.md와 다릅니다 — {', '.join(missing)}")
+        src = [n for n, l in enumerate(lines, 1) if "📎" in l]
+        tag = [n for n, l in enumerate(lines, 1) if l.strip() == "(태그 칸 입력용)"]
+        if (src and no < src[-1]) or (tag and no > tag[0]):
+            errors.append(f"line {no}: 브릿지 문구는 하단 출처 문구 다음, (태그 칸 입력용) 위에 둡니다")
 
     tail = text.rsplit("📎", 1)[-1]
     if len(re.findall(r"#[^\s#]+", tail)) < 5:

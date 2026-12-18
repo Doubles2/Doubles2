@@ -16,10 +16,12 @@
 |---|---|
 | `skills/<이름>/SKILL.md` | 내 스킬. 한 폴더에 스킬 하나. 하위 분류 폴더를 만들지 않는다 |
 | `principles/` | 스킬이 공통으로 따르는 원칙. 목차는 `principles/principles.md` |
-| `scripts/` | 저장소 공용 도구. `lint_skills.py`(스킬 틀 검사), `audit.py`(기억·스킬 가지치기 후보) |
+| `scripts/` | 저장소 공용 도구. `lint_skills.py`(스킬 틀 검사), `audit.py`(기억·스킬 가지치기 후보), `check_brand.py`(채널별 소개·링크가 `brand.md`와 같은지), `update_blog_index.py`(블로그 RSS → README 최근 글) |
+| `.github/workflows/blog.yml` | 매일 `update_blog_index.py`를 돌려 README 블로그 목록을 갱신하고 커밋한다 |
 | `hooks/` | 플러그인 훅. 세션 시작 때 원칙 목차를 넣고(`inject-principles.sh`), 스킬·원칙 파일을 고치면 `lint_skills.py`가 돈다 |
 | `projects/<YYYY-MM>-<이름>/` | 코드·모델 작업 하나. 규칙은 `projects/README.md` |
 | `wiki/` | 노하우 위키. 규칙은 `wiki/CLAUDE.md`, 목차는 `wiki/index.md` |
+| `brand.md` | 모든 채널(GitHub·Tistory·Notion·LinkedIn)이 공유하는 한 줄 소개·관점·대표 프로젝트·링크의 단일 원본 |
 | `repos.md` | 이 repo 밖에 있는 공개 repo 포인터 |
 | `private/` | 개인 자료(이력서 자료, 비공개 repo 포인터). 이 컴퓨터에만 있고 GitHub에 올리지 않는다 |
 | `.claude-plugin/` | 플러그인·마켓플레이스 매니페스트 |
@@ -42,6 +44,7 @@
 |---|---|---|
 | 1층 기억·배움 | `book-study` + `principles/` | SessionStart 훅이 원칙 목차를 넣는다. 배운 것은 book-study Step 4 라우팅(reflect)으로, 가지치기는 `scripts/audit.py`(meditate)로. 훅이 틀을 검사한다 |
 | 2층 작업 | `pragmatic-programmer` · `effective-python` · `book-voice` | description 트리거로 자동 호출. 파이썬이면 앞의 둘을 함께 쓴다. 버그는 pragmatic-programmer의 디버깅 순서 |
+| 작업 마무리 | `retro` · `handoff` | 끝낸 일은 retro가 GitHub → Tistory 원고 → LinkedIn 초안 순서로 남기고, 멈춘 일은 handoff가 `private/handoffs/`에 넘긴다 |
 | 3층 관문 | 각 스킬의 끝맺음 검사 → `git-confirm` | 작성 → 검사(check.sh·점검표) → 커밋이 필요하면 git-confirm에서 멈춘다 |
 
 `tstory`·`resume`은 이 틀 밖이다(`scripts/lint_skills.py`의 SKIP). 한 달에 한 번쯤 `python3 -I scripts/audit.py`로 가지치기 후보를 본다.
