@@ -102,6 +102,7 @@ def cmd_day(a, data) -> int:
     nm, goal_of = names(data), goal_map(data)
     grouped = defaultdict(lambda: defaultdict(list))  # 목표 → 프로젝트 → 항목
     later = {}  # 목표 → 다음 할 일 날짜 (대상 날짜 이후 행이 입력에 있을 때만)
+    slots = defaultdict(list)  # 때(오전·오후·밤) → 할 일 이름. 하루 6칸 = 때마다 2개
     for r in rows(data, "tasks"):
         d = task_date(r)
         if not d or r.get("상태") == "완료":
@@ -113,6 +114,7 @@ def cmd_day(a, data) -> int:
             continue
         item = f"{r.get('이름', '')} · {r.get('우선순위') or '-'}" + ("" if d == day else f" · 밀림({d[5:]})")
         grouped[goal][proj].append((d != day, item))
+        slots[r.get("때") or "때 없음"].append(r.get("이름", ""))
     print(f"## {day[5:]} ({KO_DAY[label.weekday()]}) 할 일")
     for goal, projs in grouped.items():
         print(f"\n### {nm.get(goal) or '(목표 없음)'}")
@@ -120,6 +122,12 @@ def cmd_day(a, data) -> int:
             print(f"- **{nm.get(proj, proj)}**")
             for _, it in sorted(items, key=lambda t: not t[0]):  # 밀린 일 먼저
                 print(f"  - {it}")
+    if slots:
+        print("\n### 하루 6칸 (때마다 2개까지)")
+        for slot in ("오전", "오후", "밤", "때 없음"):
+            if slots[slot]:
+                over = f" · {len(slots[slot]) - 2}개 넘침" if slot != "때 없음" and len(slots[slot]) > 2 else ""
+                print(f"- {slot} {len(slots[slot])}{over}: {', '.join(slots[slot])}")
     idle = [g for g in rows(data, "goals") if page_id(g.get("url", "")) not in grouped]
     habit = [g for g in idle if any(k in g.get("이름", "") for k in a.habit_goal)]
     rest = [g for g in idle if g not in habit]
