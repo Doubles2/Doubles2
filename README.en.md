@@ -32,26 +32,14 @@ Company projects can't share data or code, so only an overview is given here. De
 **Public project**
 - [doubles2-skills](https://github.com/Doubles2/doubles2-skills): A plugin that turns recurring work into 10 Claude Code skills.
 
-## ✍️ Latest Blog Posts
-
-Updated daily from my [blog](https://doubles-won.tistory.com/) (Korean) by `scripts/update_blog_index.py`.
-
-<!-- BLOG:START -->
-- [\[MLflow 완전정복 #5\] Tracking URI와 Experiment — 기록하기 전에 정해야 할 두 가지](https://doubles-won.tistory.com/148) · 2026-09-05
-- [\[딥러닝 이론 + PyTorch 실무 완전 정복 #2\] 딥러닝이란 무엇인가? — 뉴런 하나부터 과적합까지](https://doubles-won.tistory.com/147) · 2026-08-11
-- [\[딥러닝 이론 + PyTorch 실무 완전 정복 #1\] 맥에서 PyTorch 개발 환경 만들기 — venv · 미니콘다 · VSCode](https://doubles-won.tistory.com/146) · 2026-08-04
-- [\[클로드 코드의 정석 #1\] 왜 Claude Code인가 — 에이전틱 루프 · 설치 · 요금까지](https://doubles-won.tistory.com/145) · 2026-08-01
-- [\[Agent Skills 완전정복 #8\] 내 에이전트에 스킬 기능 붙이기 (클라이언트 구현)](https://doubles-won.tistory.com/140) · 2026-07-10
-<!-- BLOG:END -->
-
 ## ⚡ Career & Education
 
 | Date | Role | Organization |
 |---|---|---|
 | 2022.08 ~ Present | Data Scientist | **GS Retail** |
 | 2019.07 ~ 2022.08 | Data Scientist | **LOTTE Data Communication** (now LOTTE Innovate) |
-| 2015.07 ~ 2015.12 | Android Developer | Dot Inc. |
 | 2017.03 ~ 2019.02 | M.S. Biomedical Engineering | Hanyang University |
+| 2015.07 ~ 2015.12 | Android Developer | Dot Inc. |
 | 2009.03 ~ 2017.02 | B.S. Electronic Engineering | Kyonggi University |
 
 [MIT](./LICENSE)

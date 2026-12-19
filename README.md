@@ -32,26 +32,14 @@
 **공개 프로젝트**
 - [doubles2-skills](https://github.com/Doubles2/doubles2-skills): 반복되는 일을 Claude Code 스킬 10종으로 만든 플러그인입니다.
 
-## ✍️ 최근 블로그 글
-
-[블로그](https://doubles-won.tistory.com/)에 글을 올리면 이 목록이 매일 자동으로 갱신됩니다 (`scripts/update_blog_index.py`).
-
-<!-- BLOG:START -->
-- [\[MLflow 완전정복 #5\] Tracking URI와 Experiment — 기록하기 전에 정해야 할 두 가지](https://doubles-won.tistory.com/148) · 2026-09-05
-- [\[딥러닝 이론 + PyTorch 실무 완전 정복 #2\] 딥러닝이란 무엇인가? — 뉴런 하나부터 과적합까지](https://doubles-won.tistory.com/147) · 2026-08-11
-- [\[딥러닝 이론 + PyTorch 실무 완전 정복 #1\] 맥에서 PyTorch 개발 환경 만들기 — venv · 미니콘다 · VSCode](https://doubles-won.tistory.com/146) · 2026-08-04
-- [\[클로드 코드의 정석 #1\] 왜 Claude Code인가 — 에이전틱 루프 · 설치 · 요금까지](https://doubles-won.tistory.com/145) · 2026-08-01
-- [\[Agent Skills 완전정복 #8\] 내 에이전트에 스킬 기능 붙이기 (클라이언트 구현)](https://doubles-won.tistory.com/140) · 2026-07-10
-<!-- BLOG:END -->
-
 ## ⚡ 경력·학력
 
 | 기간 | 내용 | 기관 |
 |---|---|---|
 | 2022.08 ~ 현재 | 데이터 사이언티스트 | **GS리테일** |
 | 2019.07 ~ 2022.08 | 데이터 사이언티스트 | **롯데정보통신** (현 롯데이노베이트) |
-| 2015.07 ~ 2015.12 | 안드로이드 개발자 | 닷 (Dot Inc.) |
 | 2017.03 ~ 2019.02 | 생체공학 석사 | 한양대학교 |
+| 2015.07 ~ 2015.12 | 안드로이드 개발자 | 닷 (Dot Inc.) |
 | 2009.03 ~ 2017.02 | 전자공학 학사 | 경기대학교 |
 
 [MIT](./LICENSE)
