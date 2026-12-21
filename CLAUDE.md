@@ -8,7 +8,7 @@
 로컬 위치는 어느 컴퓨터에서든 `~/code/doubles2`로 고정한다. 스킬(retro·handoff·productive-day·resume·tstory)이 이 경로의 `brand.md`·`projects/`·`private/`를 읽는다.
 
 스킬·원칙·훅·노하우 위키는 **스킬 저장소**(Doubles2/doubles2-skills, `~/code/doubles2-skills`)에 있다. 2026-12-19에 이 저장소에서 분리했다.
-질문을 받거나 작업을 시작하면 `~/code/doubles2-skills/wiki/index.md`를 먼저 본다.
+질문을 받거나 작업을 시작하면 `~/code/doubles2/private/wiki/index.md`를 먼저 본다.
 
 ## 폴더 지도
 
