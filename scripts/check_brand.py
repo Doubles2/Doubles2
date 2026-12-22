@@ -42,6 +42,7 @@ class Skip(Exception):
 class Brand:
     one_liner_ko: str
     one_liner_en: str
+    github_bio: str
     links: Dict[str, str]
 
 
@@ -69,6 +70,7 @@ def load_brand(path: Path) -> Brand:
     return Brand(
         one_liner_ko=table_value(text, "한국어"),
         one_liner_en=table_value(text, "English"),
+        github_bio=table_value(text, "GitHub bio"),
         links=links,
     )
 
@@ -103,8 +105,8 @@ def check_github(brand: Brand) -> List[str]:
     login = brand.links["GitHub"].rstrip("/").rsplit("/", 1)[-1]
     user = gh_json(f"users/{login}")
     problems = []
-    if (user.get("bio") or "").strip() != brand.one_liner_en:
-        problems.append(f"bio가 영어 한 줄 소개와 다름 (지금: {user.get('bio')!r})")
+    if (user.get("bio") or "").strip() != brand.github_bio:
+        problems.append(f"bio가 brand.md의 GitHub bio 줄과 다름 (지금: {user.get('bio')!r})")
     socials = " ".join(a.get("url", "") for a in gh_json(f"users/{login}/social_accounts"))
     profile = f"{user.get('blog') or ''} {socials}"
     return problems + missing_links(profile, brand, ("Tistory", "LinkedIn"))

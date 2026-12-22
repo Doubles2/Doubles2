@@ -25,8 +25,9 @@ Instagram은 개인 계정이라 어느 전문 채널에도 넣지 않는다.
 |---|---|
 | 한국어 | 퇴근하면 웹툰 배우는 데이터사이언티스트 |
 | English | A data scientist learning to make webtoons after work. |
+| GitHub bio | Data scientist in retail. After work, I'm learning to turn my everyday life into webtoons. |
 
-GitHub bio(160자)에는 영어 문구를 쓴다.
+GitHub bio(160자)에는 「GitHub bio」 줄을 쓴다. 한국어·English 줄은 README 제목 아래와 다른 채널에 쓴다.
 
 ## 3. 소개 문단 (회사의 나 / 퇴근한 나)
 
