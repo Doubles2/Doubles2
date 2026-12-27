@@ -31,27 +31,35 @@ GitHub bio(160자)에는 「GitHub bio」 줄을 쓴다. 한국어·English 줄�
 
 ## 3. 소개 문단 (회사의 나 / 퇴근한 나)
 
-README 한 줄 소개 바로 아래, Notion 포트폴리오 헤더 아래, LinkedIn About에 쓴다. 두 문단 사이에는 빈 줄을 두고, 문단 안에서는 문장(마침표)마다 줄을 바꾼다(README는 줄 끝 `\`).
+README 한 줄 소개 바로 아래, Notion 포트폴리오 헤더 아래, LinkedIn About에 쓴다. 빈 줄과 줄바꿈은 아래 모양 그대로 옮긴다(README는 줄 끝 `\`). 기준은 Tistory 「소개」 페이지다(2026-12-27 확정).
 
 안녕하세요, 유통 도메인에서 일하는 데이터사이언티스트 소순원입니다.
+
 저는 비즈니스 문제를 풀기 전에 해당 비즈니스가 어떤 구조로 KPI를 만들어내는지 먼저 이해하려 합니다.
 현업이 일하는 방식을 직접 쉐도잉하며 현장의 문제를 데이터로 정의하고
 이를 바탕으로 실질적인 문제 해결과 KPI 달성을 돕고 있습니다.
 
 요즘은 일상을 기록하고 싶어 퇴근 후 웹툰을 배우고 있습니다.
-웃겼던 순간, 아쉬웠던 기억, 마음이 몽글해지는 일까지—나의 소소한 하루를 오래 남기고 싶거든요.
-낮에는 키보드를 두드리고 밤에는 펜을 잡으며, 언젠가는 '웹툰 그리는 데이터사이언티스트'가 되는 날을 꿈꿉니다.
+웃겼던 순간, 아쉬웠던 기억, 마음이 몽글해지는 일까지,
+나의 소소한 하루를 오래 남기고 싶거든요.
+
+낮에는 키보드를 두드리고 밤에는 펜을 잡으며
+언젠가는 '웹툰 그리는 데이터사이언티스트'가 되는 날을 꿈꿉니다.
 
 English
 
 Hi, I'm a data scientist working in the retail and distribution domain.
+
 Before solving a business problem, I first try to understand how the business is structured to produce its KPIs.
 I shadow the people doing the work, define the problems on the ground as data problems,
 and from there help solve them and reach those KPIs in practice.
 
 These days I'm learning to make webtoons after work, because I want to keep a record of my everyday life.
-The funny moments, the regrets, the little things that make my heart go soft and warm — I want to keep my small days for a long time.
-By day I tap away at the keyboard, by night I pick up a pen, dreaming of the day I become 'a data scientist who draws webtoons.'
+The funny moments, the regrets, the little things that make my heart go soft and warm —
+I want to keep my small days for a long time.
+
+By day I tap away at the keyboard, by night I pick up a pen,
+dreaming of the day I become 'a data scientist who draws webtoons.'
 
 ## 4. 대표 프로젝트 (4줄 카드)
 

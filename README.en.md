@@ -8,14 +8,18 @@
 
 **A data scientist learning to make webtoons after work.**
 
-Hi, I'm a data scientist working in the retail and distribution domain.\
+Hi, I'm a data scientist working in the retail and distribution domain.
+
 Before solving a business problem, I first try to understand how the business is structured to produce its KPIs.\
 I shadow the people doing the work, define the problems on the ground as data problems,\
 and from there help solve them and reach those KPIs in practice.
 
 These days I'm learning to make webtoons after work, because I want to keep a record of my everyday life.\
-The funny moments, the regrets, the little things that make my heart go soft and warm — I want to keep my small days for a long time.\
-By day I tap away at the keyboard, by night I pick up a pen, dreaming of the day I become 'a data scientist who draws webtoons.'
+The funny moments, the regrets, the little things that make my heart go soft and warm —\
+I want to keep my small days for a long time.
+
+By day I tap away at the keyboard, by night I pick up a pen,\
+dreaming of the day I become 'a data scientist who draws webtoons.'
 
 Full career and results are in my [Notion portfolio](https://fascinated-lancer-c80.notion.site/ce8b308a2b554bfcac9227cadef81d28); how I worked through problems is on my [blog](https://doubles-won.tistory.com/).
 
